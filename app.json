@@ -34,7 +34,7 @@
       "favicon": "./assets/favicon.png"
     },
     "experiments": {
-      "baseUrl": "/ip-toolkit-app"
+      "baseUrl": "/iptoolkit-app"
     }
   }
 }

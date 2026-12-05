@@ -5,7 +5,7 @@
 The seven **IPv6 / IPv4 tools** from the desktop [IP Toolkit](https://github.com/confignomad/ip-toolkit),
 rebuilt as one Expo (React Native) codebase:
 
-- **Web version** on GitHub Pages. It works offline and can be added to an iPhone home screen,
+- **Web version** on GitHub Pages: <https://confignomad.github.io/iptoolkit-app/>. It works offline and can be added to an iPhone home screen,
   where it opens full-screen like an app.
 - **iPhone app** from the same code, for the App Store later.
 
@@ -81,10 +81,10 @@ always writes hex. The parity test switches Python back to the 3.12 form before 
 
 ```bash
 npm run build:web  # expo export -p web, then scripts/build-pwa.mjs
-npm run serve:web  # try it at http://localhost:8090/ip-toolkit-app/
+npm run serve:web  # try it at http://localhost:8090/iptoolkit-app/
 ```
 
-`build:web` writes `dist/` for GitHub Pages under `/ip-toolkit-app/` (set in `app.json`,
+`build:web` writes `dist/` for GitHub Pages under `/iptoolkit-app/` (set in `app.json`,
 `experiments.baseUrl`). `scripts/build-pwa.mjs` then adds:
 
 - `sw.js`, a service worker that caches every file, so the app opens with no connection.
@@ -98,7 +98,7 @@ deploys on every push to `main`.
 > **Pitfall:** in the repo's **Settings → Pages**, set **Source** to **GitHub Actions**
 > (not "Deploy from a branch") before the first push, or the deploy step fails.
 
-> **Pitfall:** if the repository isn't named `ip-toolkit-app`, change `experiments.baseUrl`
+> **Pitfall:** if the repository is renamed from `iptoolkit-app`, change `experiments.baseUrl`
 > in `app.json` to `/<repo-name>`, or every file 404s.
 
 ### Add to an iPhone home screen

@@ -1,5 +1,5 @@
 // Serve dist/ locally the way GitHub Pages will: under the baseUrl from
-// app.json (e.g. http://localhost:8090/ip-toolkit-app/). localhost counts as
+// app.json (e.g. http://localhost:8090/iptoolkit-app/). localhost counts as
 // a secure origin, so the service worker and "offline" can be tested here.
 //
 //   npm run build:web && npm run serve:web

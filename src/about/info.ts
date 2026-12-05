@@ -8,8 +8,8 @@ export const TAGLINE = 'IPv6 / IPv4 subnet math and conversions';
 export const VERSION = '0.8.0 (alpha)';
 /** When the IP Toolkit project was first drafted. Fixed for the life of the project. */
 export const FIRST_DRAFT = 'Thursday, June 25, 2026';
-export const GITHUB_URL = 'https://github.com/confignomad/ip-toolkit-app';
-export const GITHUB_LABEL = 'github.com/confignomad/ip-toolkit-app';
+export const GITHUB_URL = 'https://github.com/confignomad/iptoolkit-app';
+export const GITHUB_LABEL = 'github.com/confignomad/iptoolkit-app';
 export const LICENSE_NAME = 'MIT';
 
 /** Main libraries: name, version, what it does, license. */

@@ -1,5 +1,8 @@
 # CLAUDE.md: ip-toolkit-app
 
+GitHub: `confignomad/iptoolkit-app` (no hyphen after "ip"; the local folder has one).
+Site: https://confignomad.github.io/iptoolkit-app/
+
 Expo (React Native) port of `../ip-toolkit/` (the Python desktop app). One codebase: web
 version on GitHub Pages now (offline PWA), iPhone App Store build later.
 
@@ -25,7 +28,7 @@ version on GitHub Pages now (offline PWA), iPhone App Store build later.
 npm test            # all tests (parity included when Python + ../ip-toolkit are present)
 npm run typecheck
 npm run build:web   # dist/ with service worker
-npm run serve:web   # http://localhost:8090/ip-toolkit-app/
+npm run serve:web   # http://localhost:8090/iptoolkit-app/
 ```
 
 Python for `scripts/make-icons.py` needs Pillow; use a throwaway venv, not the system Python.
