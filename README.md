@@ -1,16 +1,17 @@
 # IP Toolkit (iPhone + web)
 
-> **Version 0.8.0 (alpha)**
+> **Version 0.9.0 (alpha)**
 
-The seven **IPv6 / IPv4 tools** from the desktop [IP Toolkit](https://github.com/confignomad/ip-toolkit),
+The nine **IPv4, IPv6, BGP and OSPF tools** from the desktop [IP Toolkit](https://github.com/confignomad/ip-toolkit),
 rebuilt as one Expo (React Native) codebase:
 
 - **Web version** on GitHub Pages: <https://confignomad.github.io/iptoolkit-app/>. It works offline and can be added to an iPhone home screen,
   where it opens full-screen like an app.
 - **iPhone app** from the same code, for the App Store later.
 
-Same answers as the desktop app, including the 128-bit IPv6 math: an automated test runs
-thousands of inputs through both and compares the output character for character.
+Same answers as the desktop app, including the 128-bit IPv6 math. Automated tests run
+thousands of inputs through the original Python version, and compare the two newer tools
+(BGP ASN and OSPF area) with the Rust version's output, character for character.
 
 ## Tools
 
@@ -18,11 +19,13 @@ Pick a tool from the picker at the top. The app opens on the **IPv6 Calculator**
 
 | Tool | What it does |
 |------|--------------|
+| **BGP ASN Converter** *(new)* | 16-bit and 32-bit AS numbers between asplain, asdot and asdot+, plus hex and what the number is reserved for. |
 | **Embed IPv4 in Prefix** | Place an IPv4 into an IPv6 prefix's low 32 bits, shown in hex and dotted-IPv4 forms, with a random documentation-range example. |
 | **IPv4 Calculator** | Network ID, broadcast, netmask, wildcard, usable hosts, host range (handles `/31` and `/32`). Accepts `/24`, `/255.255.255.0` or `/0.0.0.255`. |
 | **IPv4 → Hex** | An IPv4 address as colon-hex (`c0:a8:01:01`), packed hex, `0x` form and decimal. |
-| **IPv4-in-IPv6 Embeddings** | NAT64 and IPv4-mapped forms, plus the deprecated 6to4 / IPv4-compatible forms, with an explanation. |
+| **IPv4-in-IPv6 Embeddings** | NAT64 and IPv4-mapped forms, plus the historical 6to4 / IPv4-compatible forms, with an explanation. |
 | **IPv6 Calculator** | Network, first/last address, prefix length, total count, compressed and exploded forms. |
+| **OSPF Area Converter** *(new)* | Area IDs between decimal and dotted (`10` ↔ `0.0.0.10`), plus hex. |
 | **Prefix Converter** | Prefix length → address count, hex netmask and `/64` count; or compressed ↔ exploded. |
 | **Random Address Generator** | 1-100 random addresses from your prefix (blank = `2000::/4`), documentation space (`2001:db8::/32`) or ULA space (`fd00::/8`). |
 
@@ -36,6 +39,10 @@ The **ⓘ** button opens About (About / Libraries / RFCs / License).
 
 **Guard rail (unchanged):** nothing ever lists the addresses in a network. The tools only
 index (first, last, a random index) and count, so a `/8` can't freeze the phone.
+
+> **Note:** All example IPv6 addresses in this project use the documentation prefix
+> `2001:db8::/32` (RFC 3849) or ULA space (`fc00::/7`, RFC 4193). They are examples
+> only. Replace them with your own addressing.
 
 ## Requirements
 
@@ -68,6 +75,11 @@ npm run typecheck
   output. That script is a copy of the final Python release (0.8.0), kept here as the fixed
   reference because the desktop app has since moved to Rust. The test needs Python 3, and
   skips itself only when there is none. Set `IP_TOOLKIT_PY` to compare against another copy.
+  One wording change is allowed for: RFC 7526 deprecated only the 6to4 anycast relays, not
+  6to4 itself, so the 6to4 text follows the Rust version.
+- `__tests__/rust-tools-test.ts` covers the BGP ASN and OSPF area tools, which Python never
+  had: the Rust version's own test cases, plus its exact output for a set of inputs, saved in
+  `__tests__/rust-output.json`.
 - `__tests__/about-test.ts` keeps the About screen's version, library versions and license
   text in step with `package.json`, `node_modules` and `LICENSE`.
 
@@ -125,7 +137,7 @@ the export-compliance question on each upload.
 ```
 App.tsx                     the screen: tool picker, inputs, button, results
 src/lib/ipaddress.ts        port of Python's ipaddress (BigInt math, same parsing rules and errors)
-src/lib/tools.ts            the seven tools, one-for-one with ip-toolkit.py
+src/lib/tools.ts            the nine tools (seven from ip-toolkit.py, two from the Rust version)
 src/lib/output.ts           results text, line for line with the desktop app
 src/lib/registry.ts         tool list: fields, button labels, which function runs
 src/ui/                     ToolPicker, Segmented, ResultsBox, theme (iOS dark colors)
@@ -160,9 +172,11 @@ CC-BY-4.0 data, `node-forge` dual BSD/GPL) are build tools only and are not in t
 
 ## Standards referenced
 
-RFC 8200 (IPv6), 4291 (addressing), 5952 (text representation), 4193 (ULA),
-3849 (documentation), 6052 (NAT64), 3056 (6to4), 7526 (6to4 deprecation),
-4632 (CIDR).
+- **IPv4 / IPv6:** RFC 8200 (IPv6), 4291 (addressing), 5952 (text representation),
+  4193 (ULA), 3849 (documentation), 6052 (NAT64), 3056 (6to4), 7526 (6to4 anycast
+  deprecation), 4632 (CIDR), 3021 (`/31` links)
+- **BGP AS numbers:** RFC 4271, 6793, 5396, 5398, 6996, 7300, 7607, 7534, 1997, 8092
+- **OSPF areas:** RFC 2328, 5340
 
 ## Credits
 * **Concept, Design & Testing:** Ron Staples

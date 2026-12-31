@@ -1,6 +1,6 @@
 /**
  * The tool picker at the top: a large button showing the current tool, which
- * opens a sheet listing all seven (an inset grouped list with a checkmark,
+ * opens a sheet listing them all (an inset grouped list with a checkmark,
  * like an iOS settings picker).
  */
 import { useState } from 'react';

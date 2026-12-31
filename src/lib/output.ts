@@ -1,14 +1,18 @@
 /**
  * Turns each tool's result into the text the desktop app prints, line for
- * line (the `_do_*` methods in ip-toolkit.py). The text is kept as blocks so
+ * line (the `_do_*` methods in ip-toolkit.py; for the BGP and OSPF tools and
+ * the 6to4 wording, src/report.rs in the Rust version). The text is kept as blocks so
  * the results box can reflow it on a narrow phone screen; `toPlainText`
  * rebuilds the desktop app's exact output, which is also what Copy puts on
  * the clipboard.
  */
 import {
+  AS_TRANS,
   calculateIpv4,
   calculateIpv6,
   convertAddressForm,
+  convertArea,
+  convertAsn,
   convertPrefixLength,
   embedIpv4InPrefix,
   ipv4ToHex,
@@ -197,9 +201,10 @@ export function embeddingsOutput(text: string): Output {
     blank,
     heading('=== Historical / deprecated (do not use) ==='),
     blank,
-    line('6to4 prefix   (RFC 3056; obsoleted by RFC 7526)'),
+    // RFC 7526 deprecated only the anycast relays, not 6to4 itself.
+    line('6to4 prefix   (RFC 3056; anycast relays deprecated by RFC 7526)'),
     line(`    ${r.sixto4}`),
-    note(['Old auto-tunnel of IPv6 over an IPv4-only network. Deprecated.'], 4),
+    note(['Old auto-tunnel of IPv6 over an IPv4-only network.'], 4),
     blank,
     line('IPv4-compatible   (RFC 4291, sec. 2.5.5.1 -- DEPRECATED)'),
     line(`    ${r.compat}   ( = ::${r.ipv4} )`),
@@ -227,4 +232,76 @@ export function embedOutput(prefix: string, ipv4: string): Output {
     line(`    ${r.doc_hex}`),
     line(`    ${r.doc_v4}`),
   ]);
+}
+
+export function asnOutput(text: string): Output {
+  const r = convertAsn(text);
+  if (isError(r)) return fail(r.error);
+  const size = r.fits16
+    ? '16-bit (0-65535), works with every BGP router'
+    : '32-bit (65536 and up), needs RFC 6793 support';
+  const blocks: Block[] = [
+    row('asplain (decimal)', String(r.asplain), 17),
+    row('asdot', r.asdot, 17),
+    row('asdot+', r.asdot_plus, 17),
+    row('Hex', r.hex, 17),
+    blank,
+    row('Size', size, 17),
+    row('Range', r.range, 17),
+    row('Math', `${r.high} x 65536 + ${r.low} = ${r.asplain}`, 17),
+    blank,
+  ];
+  if (!r.fits16) {
+    blocks.push(
+      note([
+        `Older 16-bit-only routers see AS ${AS_TRANS} (AS_TRANS) instead; the real`,
+        'number travels alongside in AS4_PATH (RFC 6793).',
+      ]),
+      blank,
+      note([
+        'Standard communities (RFC 1997) only have room for a 16-bit ASN.',
+        'Use large communities (RFC 8092) with this one.',
+      ]),
+      blank,
+    );
+  }
+  blocks.push(
+    line('RFC 4271  BGP-4, the original 16-bit AS number field'),
+    line('RFC 6793  32-bit (four-octet) AS numbers'),
+    line('RFC 5396  asplain, asdot and asdot+; asplain is the standard form'),
+  );
+  return ok(blocks);
+}
+
+export function ospfAreaOutput(text: string): Output {
+  const r = convertArea(text);
+  if (isError(r)) return fail(r.error);
+  const blocks: Block[] = [
+    row('Area (decimal)', String(r.area), 14),
+    row('Area (dotted)', r.dotted, 14),
+    row('Hex', r.hex, 14),
+    row('Type', r.area === 0 ? 'Backbone area' : 'Non-backbone area', 14),
+    blank,
+    note([
+      'Both forms are the same 32-bit area ID, so a router using one',
+      'and a neighbor using the other still match.',
+    ]),
+    blank,
+  ];
+  if (r.area >= 1 && r.area <= 255) {
+    // The classic mix-up: the number goes in the LAST octet.
+    blocks.push(
+      note([
+        `Areas 0-255 only fill the last octet: area ${r.area} is ${r.dotted},`,
+        `not ${r.area}.0.0.0 (that is area ${r.area * 2 ** 24}). They are not a separate`,
+        'older format.',
+      ]),
+      blank,
+    );
+  }
+  blocks.push(
+    line('RFC 2328  OSPFv2, area ID is 32 bits, 0 is the backbone (C.2)'),
+    line('RFC 5340  OSPFv3 for IPv6, same 32-bit area ID'),
+  );
+  return ok(blocks);
 }

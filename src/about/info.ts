@@ -4,8 +4,8 @@
  * installed, and LICENSE_TEXT against the LICENSE file, so they can't drift.
  */
 export const APP_NAME = 'IP Toolkit';
-export const TAGLINE = 'IPv6 / IPv4 subnet math and conversions';
-export const VERSION = '0.8.0 (alpha)';
+export const TAGLINE = 'IPv4, IPv6, BGP and OSPF tools';
+export const VERSION = '0.9.0 (alpha)';
 /** When the IP Toolkit project was first drafted. Fixed for the life of the project. */
 export const FIRST_DRAFT = 'Thursday, June 25, 2026';
 export const GITHUB_URL = 'https://github.com/confignomad/iptoolkit-app';
@@ -41,6 +41,21 @@ export const RFCS: [string, string][] = [
   ['RFC 3056', 'Connection of IPv6 Domains via IPv4 Clouds (6to4)'],
   ['RFC 7526', 'Deprecating the Anycast Prefix for 6to4 Relay Routers'],
   ['RFC 4632', 'Classless Inter-Domain Routing (CIDR)'],
+  ['RFC 3021', 'Using 31-Bit Prefixes on IPv4 Point-to-Point Links'],
+  // BGP AS numbers
+  ['RFC 4271', 'A Border Gateway Protocol 4 (BGP-4)'],
+  ['RFC 6793', 'BGP Support for Four-Octet AS Number Space'],
+  ['RFC 5396', 'Textual Representation of AS Numbers'],
+  ['RFC 5398', 'AS Number Reservation for Documentation Use'],
+  ['RFC 6996', 'AS Reservation for Private Use'],
+  ['RFC 7300', 'Reservation of Last AS Numbers'],
+  ['RFC 7607', 'Codification of AS 0 Processing'],
+  ['RFC 7534', 'AS112 Nameserver Operations'],
+  ['RFC 1997', 'BGP Communities Attribute'],
+  ['RFC 8092', 'BGP Large Communities Attribute'],
+  // OSPF areas
+  ['RFC 2328', 'OSPF Version 2'],
+  ['RFC 5340', 'OSPF for IPv6 (OSPFv3)'],
 ];
 
 export const LICENSE_TEXT = `MIT License

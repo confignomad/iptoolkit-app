@@ -1,6 +1,6 @@
 {
   "name": "ip-toolkit-app",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "main": "index.ts",
   "dependencies": {
     "@expo/metro-runtime": "~58.0.18",
@@ -33,7 +33,7 @@
     "serve:web": "node scripts/serve-dist.mjs"
   },
   "private": true,
-  "description": "IP Toolkit: IPv6/IPv4 subnet math and conversions, for iPhone and the web",
+  "description": "IP Toolkit: small IPv4, IPv6, BGP and OSPF tools, for iPhone and the web",
   "license": "MIT",
   "author": "Ron Staples",
   "jest": {

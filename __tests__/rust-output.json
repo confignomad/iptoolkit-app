@@ -1,0 +1,192 @@
+[
+  {
+    "tool": "asn",
+    "input": "65546",
+    "output": "asplain (decimal) : 65546\nasdot             : 1.10\nasdot+            : 1.10\nHex               : 0x0001000A\n\nSize              : 32-bit (65536 and up), needs RFC 6793 support\nRange             : Documentation / examples (RFC 5398)\nMath              : 1 x 65536 + 10 = 65546\n\nOlder 16-bit-only routers see AS 23456 (AS_TRANS) instead; the real\nnumber travels alongside in AS4_PATH (RFC 6793).\n\nStandard communities (RFC 1997) only have room for a 16-bit ASN.\nUse large communities (RFC 8092) with this one.\n\nRFC 4271  BGP-4, the original 16-bit AS number field\nRFC 6793  32-bit (four-octet) AS numbers\nRFC 5396  asplain, asdot and asdot+; asplain is the standard form"
+  },
+  {
+    "tool": "asn",
+    "input": "1.10",
+    "output": "asplain (decimal) : 65546\nasdot             : 1.10\nasdot+            : 1.10\nHex               : 0x0001000A\n\nSize              : 32-bit (65536 and up), needs RFC 6793 support\nRange             : Documentation / examples (RFC 5398)\nMath              : 1 x 65536 + 10 = 65546\n\nOlder 16-bit-only routers see AS 23456 (AS_TRANS) instead; the real\nnumber travels alongside in AS4_PATH (RFC 6793).\n\nStandard communities (RFC 1997) only have room for a 16-bit ASN.\nUse large communities (RFC 8092) with this one.\n\nRFC 4271  BGP-4, the original 16-bit AS number field\nRFC 6793  32-bit (four-octet) AS numbers\nRFC 5396  asplain, asdot and asdot+; asplain is the standard form"
+  },
+  {
+    "tool": "asn",
+    "input": "AS65000",
+    "output": "asplain (decimal) : 65000\nasdot             : 65000\nasdot+            : 0.65000\nHex               : 0x0000FDE8\n\nSize              : 16-bit (0-65535), works with every BGP router\nRange             : Private use (RFC 6996)\nMath              : 0 x 65536 + 65000 = 65000\n\nRFC 4271  BGP-4, the original 16-bit AS number field\nRFC 6793  32-bit (four-octet) AS numbers\nRFC 5396  asplain, asdot and asdot+; asplain is the standard form"
+  },
+  {
+    "tool": "asn",
+    "input": "asn 0.65000",
+    "output": "asplain (decimal) : 65000\nasdot             : 65000\nasdot+            : 0.65000\nHex               : 0x0000FDE8\n\nSize              : 16-bit (0-65535), works with every BGP router\nRange             : Private use (RFC 6996)\nMath              : 0 x 65536 + 65000 = 65000\n\nRFC 4271  BGP-4, the original 16-bit AS number field\nRFC 6793  32-bit (four-octet) AS numbers\nRFC 5396  asplain, asdot and asdot+; asplain is the standard form"
+  },
+  {
+    "tool": "asn",
+    "input": "0",
+    "output": "asplain (decimal) : 0\nasdot             : 0\nasdot+            : 0.0\nHex               : 0x00000000\n\nSize              : 16-bit (0-65535), works with every BGP router\nRange             : Reserved, must not be used (RFC 7607)\nMath              : 0 x 65536 + 0 = 0\n\nRFC 4271  BGP-4, the original 16-bit AS number field\nRFC 6793  32-bit (four-octet) AS numbers\nRFC 5396  asplain, asdot and asdot+; asplain is the standard form"
+  },
+  {
+    "tool": "asn",
+    "input": "112",
+    "output": "asplain (decimal) : 112\nasdot             : 112\nasdot+            : 0.112\nHex               : 0x00000070\n\nSize              : 16-bit (0-65535), works with every BGP router\nRange             : AS112 project, DNS sink (RFC 7534)\nMath              : 0 x 65536 + 112 = 112\n\nRFC 4271  BGP-4, the original 16-bit AS number field\nRFC 6793  32-bit (four-octet) AS numbers\nRFC 5396  asplain, asdot and asdot+; asplain is the standard form"
+  },
+  {
+    "tool": "asn",
+    "input": "23456",
+    "output": "asplain (decimal) : 23456\nasdot             : 23456\nasdot+            : 0.23456\nHex               : 0x00005BA0\n\nSize              : 16-bit (0-65535), works with every BGP router\nRange             : AS_TRANS, 16-bit stand-in (RFC 6793)\nMath              : 0 x 65536 + 23456 = 23456\n\nRFC 4271  BGP-4, the original 16-bit AS number field\nRFC 6793  32-bit (four-octet) AS numbers\nRFC 5396  asplain, asdot and asdot+; asplain is the standard form"
+  },
+  {
+    "tool": "asn",
+    "input": "64496",
+    "output": "asplain (decimal) : 64496\nasdot             : 64496\nasdot+            : 0.64496\nHex               : 0x0000FBF0\n\nSize              : 16-bit (0-65535), works with every BGP router\nRange             : Documentation / examples (RFC 5398)\nMath              : 0 x 65536 + 64496 = 64496\n\nRFC 4271  BGP-4, the original 16-bit AS number field\nRFC 6793  32-bit (four-octet) AS numbers\nRFC 5396  asplain, asdot and asdot+; asplain is the standard form"
+  },
+  {
+    "tool": "asn",
+    "input": "65535",
+    "output": "asplain (decimal) : 65535\nasdot             : 65535\nasdot+            : 0.65535\nHex               : 0x0000FFFF\n\nSize              : 16-bit (0-65535), works with every BGP router\nRange             : Reserved, last ASN (RFC 7300)\nMath              : 0 x 65536 + 65535 = 65535\n\nRFC 4271  BGP-4, the original 16-bit AS number field\nRFC 6793  32-bit (four-octet) AS numbers\nRFC 5396  asplain, asdot and asdot+; asplain is the standard form"
+  },
+  {
+    "tool": "asn",
+    "input": "65536",
+    "output": "asplain (decimal) : 65536\nasdot             : 1.0\nasdot+            : 1.0\nHex               : 0x00010000\n\nSize              : 32-bit (65536 and up), needs RFC 6793 support\nRange             : Documentation / examples (RFC 5398)\nMath              : 1 x 65536 + 0 = 65536\n\nOlder 16-bit-only routers see AS 23456 (AS_TRANS) instead; the real\nnumber travels alongside in AS4_PATH (RFC 6793).\n\nStandard communities (RFC 1997) only have room for a 16-bit ASN.\nUse large communities (RFC 8092) with this one.\n\nRFC 4271  BGP-4, the original 16-bit AS number field\nRFC 6793  32-bit (four-octet) AS numbers\nRFC 5396  asplain, asdot and asdot+; asplain is the standard form"
+  },
+  {
+    "tool": "asn",
+    "input": "65552",
+    "output": "asplain (decimal) : 65552\nasdot             : 1.16\nasdot+            : 1.16\nHex               : 0x00010010\n\nSize              : 32-bit (65536 and up), needs RFC 6793 support\nRange             : Reserved by IANA\nMath              : 1 x 65536 + 16 = 65552\n\nOlder 16-bit-only routers see AS 23456 (AS_TRANS) instead; the real\nnumber travels alongside in AS4_PATH (RFC 6793).\n\nStandard communities (RFC 1997) only have room for a 16-bit ASN.\nUse large communities (RFC 8092) with this one.\n\nRFC 4271  BGP-4, the original 16-bit AS number field\nRFC 6793  32-bit (four-octet) AS numbers\nRFC 5396  asplain, asdot and asdot+; asplain is the standard form"
+  },
+  {
+    "tool": "asn",
+    "input": "4200000001",
+    "output": "asplain (decimal) : 4200000001\nasdot             : 64086.59905\nasdot+            : 64086.59905\nHex               : 0xFA56EA01\n\nSize              : 32-bit (65536 and up), needs RFC 6793 support\nRange             : Private use (RFC 6996)\nMath              : 64086 x 65536 + 59905 = 4200000001\n\nOlder 16-bit-only routers see AS 23456 (AS_TRANS) instead; the real\nnumber travels alongside in AS4_PATH (RFC 6793).\n\nStandard communities (RFC 1997) only have room for a 16-bit ASN.\nUse large communities (RFC 8092) with this one.\n\nRFC 4271  BGP-4, the original 16-bit AS number field\nRFC 6793  32-bit (four-octet) AS numbers\nRFC 5396  asplain, asdot and asdot+; asplain is the standard form"
+  },
+  {
+    "tool": "asn",
+    "input": "4294967295",
+    "output": "asplain (decimal) : 4294967295\nasdot             : 65535.65535\nasdot+            : 65535.65535\nHex               : 0xFFFFFFFF\n\nSize              : 32-bit (65536 and up), needs RFC 6793 support\nRange             : Reserved, last ASN (RFC 7300)\nMath              : 65535 x 65536 + 65535 = 4294967295\n\nOlder 16-bit-only routers see AS 23456 (AS_TRANS) instead; the real\nnumber travels alongside in AS4_PATH (RFC 6793).\n\nStandard communities (RFC 1997) only have room for a 16-bit ASN.\nUse large communities (RFC 8092) with this one.\n\nRFC 4271  BGP-4, the original 16-bit AS number field\nRFC 6793  32-bit (four-octet) AS numbers\nRFC 5396  asplain, asdot and asdot+; asplain is the standard form"
+  },
+  {
+    "tool": "asn",
+    "input": "",
+    "output": "Enter an AS number, e.g. 65550 or 1.14"
+  },
+  {
+    "tool": "asn",
+    "input": "AS",
+    "output": "Enter an AS number, e.g. 65550 or 1.14"
+  },
+  {
+    "tool": "asn",
+    "input": "4294967296",
+    "output": "An AS number is 0-4294967295, or high.low, e.g. 1.14"
+  },
+  {
+    "tool": "asn",
+    "input": "1.65536",
+    "output": "Dotted form is high.low, each 0-65535, e.g. 1.14"
+  },
+  {
+    "tool": "asn",
+    "input": "1.2.3",
+    "output": "Dotted form is high.low, each 0-65535, e.g. 1.14"
+  },
+  {
+    "tool": "asn",
+    "input": "-1",
+    "output": "An AS number is 0-4294967295, or high.low, e.g. 1.14"
+  },
+  {
+    "tool": "asn",
+    "input": "abc",
+    "output": "An AS number is 0-4294967295, or high.low, e.g. 1.14"
+  },
+  {
+    "tool": "area",
+    "input": "0",
+    "output": "Area (decimal) : 0\nArea (dotted)  : 0.0.0.0\nHex            : 0x00000000\nType           : Backbone area\n\nBoth forms are the same 32-bit area ID, so a router using one\nand a neighbor using the other still match.\n\nRFC 2328  OSPFv2, area ID is 32 bits, 0 is the backbone (C.2)\nRFC 5340  OSPFv3 for IPv6, same 32-bit area ID"
+  },
+  {
+    "tool": "area",
+    "input": "0.0.0.0",
+    "output": "Area (decimal) : 0\nArea (dotted)  : 0.0.0.0\nHex            : 0x00000000\nType           : Backbone area\n\nBoth forms are the same 32-bit area ID, so a router using one\nand a neighbor using the other still match.\n\nRFC 2328  OSPFv2, area ID is 32 bits, 0 is the backbone (C.2)\nRFC 5340  OSPFv3 for IPv6, same 32-bit area ID"
+  },
+  {
+    "tool": "area",
+    "input": "10",
+    "output": "Area (decimal) : 10\nArea (dotted)  : 0.0.0.10\nHex            : 0x0000000A\nType           : Non-backbone area\n\nBoth forms are the same 32-bit area ID, so a router using one\nand a neighbor using the other still match.\n\nAreas 0-255 only fill the last octet: area 10 is 0.0.0.10,\nnot 10.0.0.0 (that is area 167772160). They are not a separate\nolder format.\n\nRFC 2328  OSPFv2, area ID is 32 bits, 0 is the backbone (C.2)\nRFC 5340  OSPFv3 for IPv6, same 32-bit area ID"
+  },
+  {
+    "tool": "area",
+    "input": "area 10",
+    "output": "Area (decimal) : 10\nArea (dotted)  : 0.0.0.10\nHex            : 0x0000000A\nType           : Non-backbone area\n\nBoth forms are the same 32-bit area ID, so a router using one\nand a neighbor using the other still match.\n\nAreas 0-255 only fill the last octet: area 10 is 0.0.0.10,\nnot 10.0.0.0 (that is area 167772160). They are not a separate\nolder format.\n\nRFC 2328  OSPFv2, area ID is 32 bits, 0 is the backbone (C.2)\nRFC 5340  OSPFv3 for IPv6, same 32-bit area ID"
+  },
+  {
+    "tool": "area",
+    "input": "0.0.0.10",
+    "output": "Area (decimal) : 10\nArea (dotted)  : 0.0.0.10\nHex            : 0x0000000A\nType           : Non-backbone area\n\nBoth forms are the same 32-bit area ID, so a router using one\nand a neighbor using the other still match.\n\nAreas 0-255 only fill the last octet: area 10 is 0.0.0.10,\nnot 10.0.0.0 (that is area 167772160). They are not a separate\nolder format.\n\nRFC 2328  OSPFv2, area ID is 32 bits, 0 is the backbone (C.2)\nRFC 5340  OSPFv3 for IPv6, same 32-bit area ID"
+  },
+  {
+    "tool": "area",
+    "input": "255",
+    "output": "Area (decimal) : 255\nArea (dotted)  : 0.0.0.255\nHex            : 0x000000FF\nType           : Non-backbone area\n\nBoth forms are the same 32-bit area ID, so a router using one\nand a neighbor using the other still match.\n\nAreas 0-255 only fill the last octet: area 255 is 0.0.0.255,\nnot 255.0.0.0 (that is area 4278190080). They are not a separate\nolder format.\n\nRFC 2328  OSPFv2, area ID is 32 bits, 0 is the backbone (C.2)\nRFC 5340  OSPFv3 for IPv6, same 32-bit area ID"
+  },
+  {
+    "tool": "area",
+    "input": "256",
+    "output": "Area (decimal) : 256\nArea (dotted)  : 0.0.1.0\nHex            : 0x00000100\nType           : Non-backbone area\n\nBoth forms are the same 32-bit area ID, so a router using one\nand a neighbor using the other still match.\n\nRFC 2328  OSPFv2, area ID is 32 bits, 0 is the backbone (C.2)\nRFC 5340  OSPFv3 for IPv6, same 32-bit area ID"
+  },
+  {
+    "tool": "area",
+    "input": "0.0.1.0",
+    "output": "Area (decimal) : 256\nArea (dotted)  : 0.0.1.0\nHex            : 0x00000100\nType           : Non-backbone area\n\nBoth forms are the same 32-bit area ID, so a router using one\nand a neighbor using the other still match.\n\nRFC 2328  OSPFv2, area ID is 32 bits, 0 is the backbone (C.2)\nRFC 5340  OSPFv3 for IPv6, same 32-bit area ID"
+  },
+  {
+    "tool": "area",
+    "input": "10.0.0.0",
+    "output": "Area (decimal) : 167772160\nArea (dotted)  : 10.0.0.0\nHex            : 0x0A000000\nType           : Non-backbone area\n\nBoth forms are the same 32-bit area ID, so a router using one\nand a neighbor using the other still match.\n\nRFC 2328  OSPFv2, area ID is 32 bits, 0 is the backbone (C.2)\nRFC 5340  OSPFv3 for IPv6, same 32-bit area ID"
+  },
+  {
+    "tool": "area",
+    "input": "4294967295",
+    "output": "Area (decimal) : 4294967295\nArea (dotted)  : 255.255.255.255\nHex            : 0xFFFFFFFF\nType           : Non-backbone area\n\nBoth forms are the same 32-bit area ID, so a router using one\nand a neighbor using the other still match.\n\nRFC 2328  OSPFv2, area ID is 32 bits, 0 is the backbone (C.2)\nRFC 5340  OSPFv3 for IPv6, same 32-bit area ID"
+  },
+  {
+    "tool": "area",
+    "input": "",
+    "output": "Enter an OSPF area, e.g. 10 or 0.0.0.10"
+  },
+  {
+    "tool": "area",
+    "input": "area",
+    "output": "Enter an OSPF area, e.g. 10 or 0.0.0.10"
+  },
+  {
+    "tool": "area",
+    "input": "4294967296",
+    "output": "An area is 0-4294967295, or dotted, e.g. 0.0.0.10"
+  },
+  {
+    "tool": "area",
+    "input": "10.0",
+    "output": "Dotted form is four numbers 0-255, e.g. 0.0.0.10"
+  },
+  {
+    "tool": "area",
+    "input": "0.0.0.256",
+    "output": "Dotted form is four numbers 0-255, e.g. 0.0.0.10"
+  },
+  {
+    "tool": "area",
+    "input": "-1",
+    "output": "An area is 0-4294967295, or dotted, e.g. 0.0.0.10"
+  },
+  {
+    "tool": "area",
+    "input": "x",
+    "output": "An area is 0-4294967295, or dotted, e.g. 0.0.0.10"
+  },
+  {
+    "tool": "embed",
+    "input": "192.168.1.1",
+    "output": "IPv4 address: 192.168.1.1\n\nNote: IPv4 and IPv6 are separate address spaces -- there is no real\n'conversion'. These are special formats that EMBED an IPv4 address\ninside IPv6 for specific purposes. (For two hosts to talk, the\nmodern answer is dual-stack, not an embedding.)\n\n=== Currently used ===\n\nNAT64 well-known prefix   (RFC 6052)\n    64:ff9b::c0a8:101   ( = 64:ff9b::192.168.1.1 )\n    Lets an IPv6-only client reach an IPv4-only server via a NAT64\n    gateway. Actively deployed (e.g. mobile carriers, IPv6-only\n    networks). This is the embedding that matters today.\n\nIPv4-mapped   (RFC 4291, sec. 2.5.5.2)\n    ::ffff:c0a8:101   ( = ::ffff:192.168.1.1 )\n    Used INSIDE a single dual-stack host: the sockets API uses it so\n    IPv6 code can accept IPv4 connections. Seen in logs; never routed.\n\n=== Historical / deprecated (do not use) ===\n\n6to4 prefix   (RFC 3056; anycast relays deprecated by RFC 7526)\n    2002:c0a8:101::/48\n    Old auto-tunnel of IPv6 over an IPv4-only network.\n\nIPv4-compatible   (RFC 4291, sec. 2.5.5.1 -- DEPRECATED)\n    ::c0a8:101   ( = ::192.168.1.1 )\n    Obsolete transition format. Must not be used; shown to identify it."
+  }
+]

@@ -5,11 +5,13 @@
  */
 import { RANDOM_KINDS } from './tools';
 import {
+  asnOutput,
   embeddingsOutput,
   embedOutput,
   ipv4CalculatorOutput,
   ipv4ToHexOutput,
   ipv6CalculatorOutput,
+  ospfAreaOutput,
   Output,
   PREFIX_MODES,
   prefixConverterOutput,
@@ -40,6 +42,14 @@ export type Tool = {
 
 export const TOOLS: Tool[] = [
   {
+    id: 'asn',
+    name: 'BGP ASN Converter',
+    blurb: 'AS numbers between asplain, asdot and asdot+',
+    fields: [{ id: 'asn', label: 'AS Number', placeholder: '65550  or  1.14', keyboard: 'ipv4' }],
+    action: 'Convert',
+    run: (v) => asnOutput(v.asn ?? ''),
+  },
+  {
     id: 'embed',
     name: 'Embed IPv4 in Prefix',
     blurb: "Place an IPv4 address in an IPv6 prefix's low 32 bits",
@@ -69,7 +79,7 @@ export const TOOLS: Tool[] = [
   {
     id: 'v4to6',
     name: 'IPv4-in-IPv6 Embeddings',
-    blurb: 'NAT64, IPv4-mapped, and the deprecated 6to4 / compatible forms',
+    blurb: 'NAT64, IPv4-mapped, and the historical 6to4 / compatible forms',
     fields: [{ id: 'ipv4', label: 'IPv4 Address', placeholder: '192.168.1.1', keyboard: 'ipv4' }],
     action: 'Convert',
     run: (v) => embeddingsOutput(v.ipv4 ?? ''),
@@ -81,6 +91,14 @@ export const TOOLS: Tool[] = [
     fields: [{ id: 'cidr', label: 'Address / Prefix', placeholder: '2001:db8::/32' }],
     action: 'Calculate',
     run: (v) => ipv6CalculatorOutput(v.cidr ?? ''),
+  },
+  {
+    id: 'ospf',
+    name: 'OSPF Area Converter',
+    blurb: 'Area IDs between decimal and dotted',
+    fields: [{ id: 'area', label: 'OSPF Area', placeholder: '10  or  0.0.0.10', keyboard: 'ipv4' }],
+    action: 'Convert',
+    run: (v) => ospfAreaOutput(v.area ?? ''),
   },
   {
     id: 'prefix',

@@ -1,7 +1,9 @@
 /**
- * The seven IP Toolkit tools, ported one-for-one from ip-toolkit.py.
- * Each returns a plain object; an `error` key means failure, exactly as the
- * Python functions return a dict with an "error" key. Big counts are BigInt.
+ * The nine IP Toolkit tools. Seven are ported one-for-one from
+ * ip-toolkit.py; BGP ASN and OSPF area (at the end) come from the Rust
+ * version's src/logic.rs. Each returns a plain object; an `error` key means
+ * failure, exactly as the Python functions return a dict with an "error" key.
+ * Big counts are BigInt.
  *
  * Guard rail (unchanged from the desktop app): nothing here ever enumerates a
  * network. Only indexing (first, last, a random index) and the count are used.
@@ -325,4 +327,104 @@ export function embedIpv4InPrefix(prefixText: string, ipv4Text: string): EmbedRe
     doc_hex: doc.compressed,
     doc_v4: ipv6Mixed(doc, v4),
   };
+}
+
+// -------------------------------------------------- BGP ASN Converter ----
+/** What a router that only knows 16-bit ASNs sees in place of a 32-bit one (RFC 6793). */
+export const AS_TRANS = 23456;
+
+/**
+ * A whole 32-bit number made of digits only, or null. Plain numbers are fine
+ * here: they are exact far past 32 bits. (JavaScript's << and >> are not:
+ * they work on signed 32-bit values, so the code below multiplies instead.)
+ */
+function digits32(text: string): number | null {
+  if (!/^[0-9]+$/.test(text)) return null;
+  const n = Number(text);
+  return n <= 0xffffffff ? n : null;
+}
+
+const hex8 = (n: number) => '0x' + n.toString(16).toUpperCase().padStart(8, '0');
+
+/**
+ * What an AS number is set aside for. From IANA's "Special-Purpose AS
+ * Numbers" and "AS Numbers" registries.
+ */
+export function asnRange(n: number): string {
+  const within = (lo: number, hi: number) => n >= lo && n <= hi;
+  if (n === 0) return 'Reserved, must not be used (RFC 7607)';
+  if (n === 112) return 'AS112 project, DNS sink (RFC 7534)';
+  if (n === AS_TRANS) return 'AS_TRANS, 16-bit stand-in (RFC 6793)';
+  if (within(64496, 64511) || within(65536, 65551)) return 'Documentation / examples (RFC 5398)';
+  if (within(64512, 65534) || within(4200000000, 4294967294)) return 'Private use (RFC 6996)';
+  if (n === 65535 || n === 4294967295) return 'Reserved, last ASN (RFC 7300)';
+  if (within(65552, 131071)) return 'Reserved by IANA';
+  return 'Public range';
+}
+
+export type AsnResult = {
+  asplain: number;
+  asdot: string;
+  asdot_plus: string;
+  hex: string;
+  /** The upper and lower 16 bits. */
+  high: number;
+  low: number;
+  fits16: boolean;
+  range: string;
+};
+
+/** Read an ASN in any notation: 65550, 1.14, 0.65000, AS65550. */
+export function convertAsn(text: string): AsnResult | Err {
+  const number = text.trim().replace(/^asn?/i, '').trim();
+  if (!number) return { error: 'Enter an AS number, e.g. 65550 or 1.14' };
+  let asn: number | null;
+  if (number.includes('.')) {
+    const parts = number.split('.').map(digits32);
+    const [h, l] = parts;
+    if (parts.length !== 2 || h === null || l === null || h > 65535 || l > 65535) {
+      return { error: 'Dotted form is high.low, each 0-65535, e.g. 1.14' };
+    }
+    asn = h * 65536 + l;
+  } else {
+    asn = digits32(number);
+    if (asn === null) return { error: 'An AS number is 0-4294967295, or high.low, e.g. 1.14' };
+  }
+  const high = Math.floor(asn / 65536);
+  const low = asn % 65536;
+  const fits16 = high === 0;
+  return {
+    asplain: asn,
+    asdot: fits16 ? String(asn) : `${high}.${low}`, // plain below 65536
+    asdot_plus: `${high}.${low}`, // always dotted (0.65000)
+    hex: hex8(asn),
+    high,
+    low,
+    fits16,
+    range: asnRange(asn),
+  };
+}
+
+// ------------------------------------------------ OSPF Area Converter ----
+export type AreaResult = { area: number; dotted: string; hex: string };
+
+/**
+ * Read an OSPF area ID as decimal (10) or dotted (0.0.0.10). It is one
+ * 32-bit number either way (RFC 2328, RFC 5340).
+ */
+export function convertArea(text: string): AreaResult | Err {
+  const id = text.trim().replace(/^area/i, '').trim();
+  if (!id) return { error: 'Enter an OSPF area, e.g. 10 or 0.0.0.10' };
+  let area: number | null;
+  if (id.includes('.')) {
+    try {
+      area = Number(new IPv4Address(id).value);
+    } catch {
+      return { error: 'Dotted form is four numbers 0-255, e.g. 0.0.0.10' };
+    }
+  } else {
+    area = digits32(id);
+    if (area === null) return { error: 'An area is 0-4294967295, or dotted, e.g. 0.0.0.10' };
+  }
+  return { area, dotted: new IPv4Address(BigInt(area)).toString(), hex: hex8(area) };
 }

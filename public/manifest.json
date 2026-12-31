@@ -1,7 +1,7 @@
 {
   "name": "IP Toolkit",
   "short_name": "IP Toolkit",
-  "description": "IPv6 / IPv4 subnet math and conversions. Works offline.",
+  "description": "IPv4, IPv6, BGP and OSPF tools. Works offline.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

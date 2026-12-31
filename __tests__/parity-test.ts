@@ -29,6 +29,15 @@ const PYTHON = [process.env.PYTHON, 'python3', 'python', 'py'].find(
 );
 const canRun = PYTHON !== undefined;
 
+/**
+ * The one deliberate wording change since Python 0.8.0, made in the Rust
+ * version: RFC 7526 deprecated only the 6to4 anycast relays, not 6to4 itself.
+ */
+const correct6to4 = (text: string) =>
+  text
+    .replace('(RFC 3056; obsoleted by RFC 7526)', '(RFC 3056; anycast relays deprecated by RFC 7526)')
+    .replace('over an IPv4-only network. Deprecated.', 'over an IPv4-only network.');
+
 // ---- the same deterministic sequence as scripts/parity.py ------------------
 const MULT = 0x9e3779b97f4a7c15f39cc0605cedc835n;
 let counter = 0n;
@@ -148,7 +157,7 @@ function makeCases(): Case[] {
       const ours = toPlainText(c.run());
       const theirs = python[i];
       const same = 'text' in theirs
-        ? ours === theirs.text
+        ? ours === correct6to4(theirs.text)
         // Python raised (a zone index like fe80::%eth0/64): the port reports
         // the same reason as an error instead of crashing.
         : ours.endsWith(theirs.exception);

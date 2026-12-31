@@ -33,15 +33,17 @@ test('License tab text is the LICENSE file', () => {
   expect(LICENSE_TEXT).toBe(file);
 });
 
-test('seven tools, alphabetical, opening on the IPv6 Calculator', () => {
+test('nine tools, alphabetical, opening on the IPv6 Calculator', () => {
   const names = TOOLS.map((t) => t.name);
-  expect(names).toHaveLength(7);
+  expect(names).toHaveLength(9);
   expect(names).toEqual([
+    'BGP ASN Converter',
     'Embed IPv4 in Prefix',
     'IPv4 Calculator',
     'IPv4 → Hex',
     'IPv4-in-IPv6 Embeddings',
     'IPv6 Calculator',
+    'OSPF Area Converter',
     'Prefix Converter',
     'Random Address Generator',
   ]);

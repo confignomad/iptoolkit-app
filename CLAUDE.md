@@ -3,16 +3,21 @@
 GitHub: `confignomad/iptoolkit-app` (no hyphen after "ip"; the local folder has one).
 Site: https://confignomad.github.io/iptoolkit-app/
 
-Expo (React Native) port of the Python desktop app, IP Toolkit 0.8.0. One codebase: web
+Expo (React Native) port of the IP Toolkit desktop app. One codebase: web
 version on GitHub Pages now (offline PWA), iPhone App Store build later.
 
 ## Rules for this project
 
-- **Results must match the Python desktop app.** Any change to `src/lib/` must keep
+- **Results must match the desktop app.** Any change to `src/lib/` must keep
   `npm test` green, including `__tests__/parity-test.ts`, which compares against
   `scripts/ip-toolkit.py`. That is a copy of the final Python release (0.8.0, no longer
-  supported), kept as the fixed reference: don't edit it. `../ip-toolkit/` is now the Rust
-  rewrite, whose newer tools and wording are not ported here.
+  supported), kept as the fixed reference: don't edit it.
+- **BGP ASN and OSPF area come from the Rust version** (`../ip-toolkit/`, now Rust), not
+  Python. `__tests__/rust-tools-test.ts` compares them with the Rust version's exact output,
+  saved in `__tests__/rust-output.json`. If the Rust text changes, change both.
+- **6to4 wording follows Rust**: RFC 7526 deprecated only the anycast relays, not 6to4
+  itself. `correct6to4` in the parity test allows for it; keep it the only exception.
+- OSPF area IDs have always been 32-bit. Areas 0-255 are not an older format.
 - IPv4-mapped addresses stay in **hex** (Python 3.12 form). See README, "One deliberate
   difference from Python 3.13".
 - **No address enumeration**, ever: index and count only (the guard rail).
