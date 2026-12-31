@@ -1,6 +1,6 @@
 # IP Toolkit (iPhone + web)
 
-> **Version 0.9.0 (alpha)**
+> **Version 0.9.1 (alpha)**
 
 The nine **IPv4, IPv6, BGP and OSPF tools** from the desktop [IP Toolkit](https://github.com/confignomad/ip-toolkit),
 rebuilt as one Expo (React Native) codebase:
@@ -147,7 +147,7 @@ scripts/build-pwa.mjs       offline support for the exported site
 scripts/serve-dist.mjs      local server for dist/ under the Pages sub-path
 scripts/parity.py           runs the desktop app's code for the parity test
 scripts/ip-toolkit.py       final Python desktop app (0.8.0), the parity reference; don't edit
-scripts/make-icons.py       draws the icons (needs Pillow; dev only)
+scripts/make-icons.py       draws the icons for this app and the desktop one (needs Pillow; dev only)
 ```
 
 ## Libraries

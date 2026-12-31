@@ -5,7 +5,7 @@
  */
 export const APP_NAME = 'IP Toolkit';
 export const TAGLINE = 'IPv4, IPv6, BGP and OSPF tools';
-export const VERSION = '0.9.0 (alpha)';
+export const VERSION = '0.9.1 (alpha)';
 /** When the IP Toolkit project was first drafted. Fixed for the life of the project. */
 export const FIRST_DRAFT = 'Thursday, June 25, 2026';
 export const GITHUB_URL = 'https://github.com/confignomad/iptoolkit-app';

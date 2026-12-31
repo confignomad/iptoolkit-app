@@ -20,6 +20,9 @@ version on GitHub Pages now (offline PWA), iPhone App Store build later.
 - OSPF area IDs have always been 32-bit. Areas 0-255 are not an older format.
 - IPv4-mapped addresses stay in **hex** (Python 3.12 form). See README, "One deliberate
   difference from Python 3.13".
+- App icon and favicon = "IP" on a toolbox (Ron's choice), the same in the desktop app. Don't edit
+  the images: change `scripts/make-icons.py` and run it for both apps
+  (`python scripts/make-icons.py ../ip-toolkit/assets`).
 - **No address enumeration**, ever: index and count only (the guard rail).
 - Use `npx expo install <pkg>` to add packages (on Windows, dev deps need
   `npx expo install <pkg> -- --dev`, then check they actually landed in devDependencies).

@@ -1,4 +1,4 @@
-"""Draw IP Toolkit's icons: a bold "IP" over four blue address groups.
+"""Draw IP Toolkit's icons: a bold "IP" on a toolbox, for this app and the desktop one.
 
 Shapes only (no font files), drawn at 4x and scaled down for smooth edges.
 Writes the app icons into assets/ and the web/home-screen icons into
@@ -6,8 +6,10 @@ public/icons/. Needs Pillow (a dev tool only; the app doesn't ship it):
 
     pip install pillow
     python scripts/make-icons.py
+    python scripts/make-icons.py ../ip-toolkit/assets    # the desktop app's icons too
 """
 
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -17,56 +19,107 @@ SS = 4                      # supersampling factor
 BG_TOP, BG_BOTTOM = (11, 19, 36), (16, 44, 82)
 INK = (230, 237, 243)
 BLUE = (10, 132, 255)
+BOX = (31, 66, 116)         # the toolbox body: between the background and the blue
 
 
-def glyph(draw, s, ox=0, oy=0, scale=1.0, ink=INK, blue=BLUE):
-    """The mark, laid out on a 1024 grid, then scaled by `scale` about the centre."""
-    def p(x, y):
-        cx, cy = 512, 512
-        return (ox + (cx + (x - cx) * scale) * s / 1024, oy + (cy + (y - cy) * scale) * s / 1024)
+class Pen:
+    """Draws on a 1024 grid, scaled by `scale` about the centre."""
 
-    def rect(x0, y0, x1, y1, r, fill):
-        (a, b), (c, d) = p(x0, y0), p(x1, y1)
-        draw.rounded_rectangle((a, b, c, d), radius=r * scale * s / 1024, fill=fill)
+    def __init__(self, img, scale):
+        self.draw = ImageDraw.Draw(img)
+        self.k = scale * img.width / 1024
+        self.mid = img.width / 2
 
-    w = 112                                   # stroke width
-    rect(232, 220, 232 + w, 690, 18, ink)     # I
-    rect(440, 220, 440 + w, 690, 18, ink)     # P stem
-    # P bowl: an outlined rounded rectangle joined to the stem.
-    (a, b), (c, d) = p(440, 220), p(800, 540)
-    draw.rounded_rectangle((a, b, c, d), radius=160 * scale * s / 1024,
-                           outline=ink, width=round(w * scale * s / 1024))
+    def box(self, x0, y0, x1, y1):
+        return [self.mid + (v - 512) * self.k for v in (x0, y0, x1, y1)]
+
+    def rect(self, x0, y0, x1, y1, r, fill, corners=None):
+        self.draw.rounded_rectangle(self.box(x0, y0, x1, y1), radius=r * self.k, fill=fill, corners=corners)
+
+    def ring(self, x0, y0, x1, y1, r, width, color):
+        self.draw.rounded_rectangle(self.box(x0, y0, x1, y1), radius=r * self.k,
+                                    outline=color, width=round(width * self.k))
+
+
+def letters(pen, top, bottom, w, ink):
+    """"IP", centred, `w` = stroke width. The P's bowl is a bit over half its height."""
+    bowl = w * 2.95                           # width of the P
+    gap = w * 0.8
+    left = 512 - (w + gap + bowl) / 2
+    p = left + w + gap
+    pen.rect(left, top, left + w, bottom, 14, ink)
+    pen.rect(p, top, p + w, bottom, 14, ink)
+    height = (bottom - top) * 0.64
+    pen.ring(p, top, p + bowl, top + height, height / 2, w, ink)
+    pen.rect(p, top, p + w * 1.3, top + w, 14, ink)   # square off the P's top left corner
+    pen.rect(p, top + height - w, p + w * 1.3, top + height, 0, ink)
+
+
+def toolbox(img, scale=1.0, small=False, one_color=None):
+    """The mark. `small` leaves out the fine details; `one_color` is a silhouette."""
+    pen = Pen(img, scale)
+    ink, blue = one_color or INK, one_color or BLUE
+    body, clear = one_color or BOX, (0, 0, 0, 0)
+    on_box = clear if one_color else INK      # in a silhouette, "IP" is cut out
+    if small:
+        pen.ring(332, 96, 692, 390, 90, 84, ink)                  # handle
+        pen.rect(72, 250, 952, 400, 60, blue, (True, True, False, False))
+        pen.rect(72, 400, 952, 940, 60, body, (False, False, True, True))
+        letters(pen, 470, 876, 98, on_box)
+        return
+    pen.ring(362, 134, 662, 350, 80, 56, ink)                     # handle
+    pen.rect(132, 252, 892, 368, 44, blue)                        # lid
+    pen.rect(132, 386, 892, 896, 44, body)                        # body
+    for x in (232, 724):                                          # latches
+        pen.rect(x, 334, x + 68, 430, 16, clear if one_color else INK)
+    letters(pen, 458, 758, 72, on_box)
     # Four address groups with colons between them: "▬:▬:▬:▬".
-    x, y0, y1, gw, gap = 232, 790, 850, 108, 40
+    x, gw, gap = 302, 78, 36
     for i in range(4):
-        rect(x, y0, x + gw, y1, 30, blue)
+        pen.rect(x, 804, x + gw, 846, 21, clear if one_color else BLUE)
         x += gw
         if i < 3:
-            for cy in (800, 840):
-                rect(x + gap / 2 - 9, cy - 9, x + gap / 2 + 9, cy + 9, 9, blue)
+            for y in (812, 838):
+                pen.rect(x + gap / 2 - 7, y - 7, x + gap / 2 + 7, y + 7, 7, clear if one_color else BLUE)
             x += gap
 
 
 def background(size):
     img = Image.new("RGB", (size, size))
     d = ImageDraw.Draw(img)
-    for yy in range(size):
-        t = yy / (size - 1)
-        d.line([(0, yy), (size, yy)],
+    for y in range(size):
+        t = y / (size - 1)
+        d.line([(0, y), (size, y)],
                fill=tuple(round(a + (b - a) * t) for a, b in zip(BG_TOP, BG_BOTTOM)))
     return img
 
 
-def icon(size, scale=1.0):
-    big = background(size * SS)
-    glyph(ImageDraw.Draw(big), size * SS, scale=scale)
-    return big.resize((size, size), Image.LANCZOS)
-
-
-def transparent_glyph(size, scale, ink, blue):
+def mark(size, **options):
+    """Just the toolbox, on a transparent square."""
     big = Image.new("RGBA", (size * SS, size * SS), (0, 0, 0, 0))
-    glyph(ImageDraw.Draw(big), size * SS, scale=scale, ink=ink, blue=blue)
+    toolbox(big, **options)
     return big.resize((size, size), Image.LANCZOS)
+
+
+def icon(size, scale=1.0):
+    """Opaque and square: phones round the corners themselves."""
+    img, top = background(size), mark(size, scale=scale)
+    img.paste(top, (0, 0), top)
+    return img
+
+
+def tile(size, small=None):
+    """With rounded corners, for the desktop and the browser tab, where nothing rounds them.
+    Up to 48 pixels it is the simpler drawing, unless `small` says otherwise."""
+    if small is None:
+        small = size <= 48
+    img = background(size).convert("RGBA")
+    mask = Image.new("L", (size * SS, size * SS), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, size * SS - 1, size * SS - 1),
+                                           radius=size * SS * 0.2, fill=255)
+    img.alpha_composite(mark(size, scale=0.86 if small else 0.94, small=small))
+    img.putalpha(mask.resize((size, size), Image.LANCZOS))
+    return img
 
 
 def main():
@@ -74,18 +127,25 @@ def main():
     web.mkdir(parents=True, exist_ok=True)
 
     icon(1024).save(assets / "icon.png")                       # iOS: opaque, square
-    icon(48).save(assets / "favicon.png")
-    transparent_glyph(1024, 0.8, INK, BLUE).save(assets / "splash-icon.png")
+    tile(48).save(assets / "favicon.png")                      # Expo makes favicon.ico from it
+    mark(1024, scale=0.8).save(assets / "splash-icon.png")
     # Android adaptive icon: the mark inside the 66% safe zone.
-    transparent_glyph(1024, 0.6, INK, BLUE).save(assets / "android-icon-foreground.png")
-    transparent_glyph(1024, 0.6, (255, 255, 255), (255, 255, 255)).save(
-        assets / "android-icon-monochrome.png")
+    mark(1024, scale=0.68).save(assets / "android-icon-foreground.png")
+    mark(1024, scale=0.68, one_color=(255, 255, 255)).save(assets / "android-icon-monochrome.png")
     background(1024).save(assets / "android-icon-background.png")
 
     icon(180).save(web / "apple-touch-icon.png")               # iPhone home screen
     icon(192).save(web / "icon-192.png")
     icon(512).save(web / "icon-512.png")
-    icon(512, scale=0.78).save(web / "icon-maskable-512.png")  # room for the mask
+    icon(512, scale=0.82).save(web / "icon-maskable-512.png")  # room for the mask
+
+    if len(sys.argv) > 1:
+        desktop = Path(sys.argv[1])
+        sizes = (256, 128, 64, 48, 32, 24, 16)
+        images = [tile(s) for s in sizes]
+        images[0].save(desktop / "icon.ico", sizes=[(s, s) for s in sizes], append_images=images[1:])
+        # The system shrinks this one for the title bar, so use the simpler drawing.
+        tile(64, small=True).save(desktop / "icon-window.png")
     print("icons written")
 
 
