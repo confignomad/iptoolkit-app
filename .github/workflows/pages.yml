@@ -27,7 +27,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx tsc --noEmit
-      # The Python parity test skips itself here (no desktop app source on the runner).
+      # Includes the Python parity test: the runner has Python, and the script is in scripts/.
       - run: npm test -- --ci
       - run: npm run build:web
       - uses: actions/upload-pages-artifact@v4

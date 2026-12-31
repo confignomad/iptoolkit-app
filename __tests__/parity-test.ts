@@ -3,12 +3,11 @@
  * through ip-toolkit.py (scripts/parity.py) and through the port, and the
  * full output text compared character for character.
  *
- * Needs Python and the desktop app's source. It looks for ../ip-toolkit/
- * ip-toolkit.py, or the path in IP_TOOLKIT_PY, and is skipped when either
- * is missing (for example on GitHub's build machines).
+ * The reference is scripts/ip-toolkit.py, a copy of the final Python release
+ * (0.8.0). IP_TOOLKIT_PY can point at another copy. Skipped only when there
+ * is no Python; a missing script is a failure, so it can't go unnoticed.
  */
 import { spawnSync } from 'child_process';
-import { existsSync } from 'fs';
 import path from 'path';
 
 import { setRandomSource } from '../src/lib/ipaddress';
@@ -24,11 +23,11 @@ import {
   toPlainText,
 } from '../src/lib/output';
 
-const PY_APP = process.env.IP_TOOLKIT_PY ?? path.resolve(__dirname, '../../ip-toolkit/ip-toolkit.py');
+const PY_APP = process.env.IP_TOOLKIT_PY ?? path.resolve(__dirname, '../scripts/ip-toolkit.py');
 const PYTHON = [process.env.PYTHON, 'python3', 'python', 'py'].find(
   (cmd) => cmd && spawnSync(cmd, ['-c', 'import sys'], { encoding: 'utf8' }).status === 0,
 );
-const canRun = existsSync(PY_APP) && PYTHON !== undefined;
+const canRun = PYTHON !== undefined;
 
 // ---- the same deterministic sequence as scripts/parity.py ------------------
 const MULT = 0x9e3779b97f4a7c15f39cc0605cedc835n;

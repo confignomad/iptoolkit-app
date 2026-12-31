@@ -3,10 +3,10 @@
 Used by __tests__/parity-test.ts to check the TypeScript port against the
 Python original. Reads JSON cases on stdin, writes JSON results on stdout.
 
-    python scripts/parity.py path/to/ip-toolkit.py < cases.json
+    python scripts/parity.py scripts/ip-toolkit.py < cases.json
 
 Each case is {"tool": "<_do_ method>", "inputs": {"<entry attr>": "<text>"}}.
-The GUI is never created: customtkinter is stubbed, and each _do_ method runs
+The GUI is never created: tkinter and customtkinter are stubbed, and each _do_ method runs
 against a stand-in object whose entries return the case's text and whose
 _set_output records what the app would have shown.
 
@@ -21,7 +21,13 @@ import random
 import sys
 import types
 
-# --- stub customtkinter: the module only needs these at import time --------
+# --- stub the GUI libraries: the module only needs these at import time ----
+# tkinter is stubbed too, because some Linux machines have Python without it.
+tk = types.ModuleType("tkinter")
+tk.font = types.ModuleType("tkinter.font")
+sys.modules["tkinter"] = tk
+sys.modules["tkinter.font"] = tk.font
+
 ctk = types.ModuleType("customtkinter")
 ctk.set_appearance_mode = lambda *_a, **_k: None
 ctk.set_default_color_theme = lambda *_a, **_k: None

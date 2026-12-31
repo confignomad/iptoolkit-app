@@ -3,14 +3,16 @@
 GitHub: `confignomad/iptoolkit-app` (no hyphen after "ip"; the local folder has one).
 Site: https://confignomad.github.io/iptoolkit-app/
 
-Expo (React Native) port of `../ip-toolkit/` (the Python desktop app). One codebase: web
+Expo (React Native) port of the Python desktop app, IP Toolkit 0.8.0. One codebase: web
 version on GitHub Pages now (offline PWA), iPhone App Store build later.
 
 ## Rules for this project
 
-- **Results must match the desktop app.** Any change to `src/lib/` must keep
+- **Results must match the Python desktop app.** Any change to `src/lib/` must keep
   `npm test` green, including `__tests__/parity-test.ts`, which compares against
-  `../ip-toolkit/ip-toolkit.py`. If the Python app changes, port the change and re-run parity.
+  `scripts/ip-toolkit.py`. That is a copy of the final Python release (0.8.0, no longer
+  supported), kept as the fixed reference: don't edit it. `../ip-toolkit/` is now the Rust
+  rewrite, whose newer tools and wording are not ported here.
 - IPv4-mapped addresses stay in **hex** (Python 3.12 form). See README, "One deliberate
   difference from Python 3.13".
 - **No address enumeration**, ever: index and count only (the guard rail).
@@ -25,7 +27,7 @@ version on GitHub Pages now (offline PWA), iPhone App Store build later.
 ## Commands
 
 ```bash
-npm test            # all tests (parity included when Python + ../ip-toolkit are present)
+npm test            # all tests (parity included when Python is present)
 npm run typecheck
 npm run build:web   # dist/ with service worker
 npm run serve:web   # http://localhost:8090/iptoolkit-app/

@@ -64,9 +64,10 @@ npm run typecheck
   counterpart, because the phone and the browser scale the app themselves.
 - `__tests__/output-test.ts` checks the results text line for line against the desktop app.
 - `__tests__/parity-test.ts` runs 3,600 generated inputs, valid and broken, through
-  `ip-toolkit.py` (via `scripts/parity.py`) and through this port, and compares the output.
-  It needs Python 3 and the desktop source at `../ip-toolkit/ip-toolkit.py` (or set
-  `IP_TOOLKIT_PY`). It skips itself when either is missing, as on GitHub's build machines.
+  `scripts/ip-toolkit.py` (via `scripts/parity.py`) and through this port, and compares the
+  output. That script is a copy of the final Python release (0.8.0), kept here as the fixed
+  reference because the desktop app has since moved to Rust. The test needs Python 3, and
+  skips itself only when there is none. Set `IP_TOOLKIT_PY` to compare against another copy.
 - `__tests__/about-test.ts` keeps the About screen's version, library versions and license
   text in step with `package.json`, `node_modules` and `LICENSE`.
 
@@ -133,6 +134,7 @@ public/                     index.html (home-screen tags), manifest.json, icons
 scripts/build-pwa.mjs       offline support for the exported site
 scripts/serve-dist.mjs      local server for dist/ under the Pages sub-path
 scripts/parity.py           runs the desktop app's code for the parity test
+scripts/ip-toolkit.py       final Python desktop app (0.8.0), the parity reference; don't edit
 scripts/make-icons.py       draws the icons (needs Pillow; dev only)
 ```
 
